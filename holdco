@@ -1,0 +1,600 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>HOLD Co - Transforming Healthcare Through the Mouth</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #0f0f23, #1a1a2e, #16213e);
+            color: white;
+            overflow-x: hidden;
+        }
+
+        /* Navigation */
+        .nav {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            background: rgba(15, 15, 35, 0.95);
+            backdrop-filter: blur(20px);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+            z-index: 1000;
+            padding: 20px 0;
+            transition: all 0.3s ease;
+        }
+
+        .nav-container {
+            max-width: 1400px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 0 40px;
+        }
+
+        .logo {
+            font-size: 2rem;
+            font-weight: 900;
+            background: linear-gradient(45deg, #8B5CF6, #06B6D4);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 40px;
+            list-style: none;
+        }
+
+        .nav-links a {
+            color: #cbd5e1;
+            text-decoration: none;
+            font-weight: 500;
+            transition: all 0.3s ease;
+            padding: 10px 0;
+            position: relative;
+        }
+
+        .nav-links a:hover {
+            color: white;
+        }
+
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: linear-gradient(45deg, #8B5CF6, #06B6D4);
+            transition: width 0.3s ease;
+        }
+
+        .nav-links a:hover::after {
+            width: 100%;
+        }
+
+        /* Hero Section */
+        .hero {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero-bg {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: radial-gradient(circle at 50% 50%, rgba(139, 92, 246, 0.1), transparent 50%);
+            animation: pulse 8s ease-in-out infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); opacity: 0.1; }
+            50% { transform: scale(1.1); opacity: 0.2; }
+        }
+
+        .hero-content {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 40px;
+            position: relative;
+            z-index: 2;
+        }
+
+        .hero-subtitle {
+            font-size: 1.6rem;
+            color: #94a3b8;
+            margin-bottom: 30px;
+            font-weight: 300;
+            letter-spacing: 1px;
+        }
+
+        .hero-title {
+            font-size: 5rem;
+            font-weight: 900;
+            margin-bottom: 40px;
+            line-height: 1.1;
+            text-shadow: 0 0 40px rgba(139, 92, 246, 0.3);
+        }
+
+        .hero-emphasis {
+            background: linear-gradient(45deg, #8B5CF6, #EC4899, #06B6D4, #10B981);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .hero-description {
+            font-size: 1.8rem;
+            color: #e2e8f0;
+            margin-bottom: 60px;
+            font-weight: 300;
+            line-height: 1.5;
+            max-width: 900px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .hero-stats {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 40px;
+            margin-bottom: 60px;
+            max-width: 800px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .stat-item {
+            padding: 30px;
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 20px;
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            transition: all 0.3s ease;
+        }
+
+        .stat-item:hover {
+            transform: translateY(-5px);
+            border-color: rgba(139, 92, 246, 0.5);
+        }
+
+        .stat-number {
+            font-size: 2.5rem;
+            font-weight: 900;
+            background: linear-gradient(45deg, #8B5CF6, #06B6D4);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            margin-bottom: 10px;
+        }
+
+        .stat-text {
+            font-size: 1rem;
+            color: #cbd5e1;
+            font-weight: 500;
+        }
+
+        .cta-button {
+            display: inline-block;
+            padding: 20px 50px;
+            background: linear-gradient(45deg, #8B5CF6, #06B6D4);
+            border-radius: 50px;
+            color: white;
+            text-decoration: none;
+            font-weight: 700;
+            font-size: 1.2rem;
+            transition: all 0.3s ease;
+            box-shadow: 0 10px 30px rgba(139, 92, 246, 0.3);
+        }
+
+        .cta-button:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 15px 40px rgba(139, 92, 246, 0.4);
+        }
+
+        /* Story Sections */
+        .story-nav {
+            padding: 100px 0;
+            background: rgba(255, 255, 255, 0.02);
+        }
+
+        .story-container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 0 40px;
+        }
+
+        .story-title {
+            text-align: center;
+            font-size: 3rem;
+            font-weight: 800;
+            margin-bottom: 20px;
+            background: linear-gradient(45deg, #8B5CF6, #06B6D4);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .story-subtitle {
+            text-align: center;
+            font-size: 1.4rem;
+            color: #94a3b8;
+            margin-bottom: 80px;
+            font-weight: 300;
+        }
+
+        .story-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 40px;
+        }
+
+        .story-card {
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 25px;
+            padding: 40px;
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            transition: all 0.4s ease;
+            cursor: pointer;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .story-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 20px 60px rgba(139, 92, 246, 0.2);
+            border-color: rgba(139, 92, 246, 0.5);
+        }
+
+        .story-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 4px;
+            border-radius: 25px 25px 0 0;
+        }
+
+        .crisis-card::before { background: linear-gradient(45deg, #ef4444, #dc2626); }
+        .inflection-card::before { background: linear-gradient(45deg, #f59e0b, #d97706); }
+        .opportunity-card::before { background: linear-gradient(45deg, #8B5CF6, #06B6D4); }
+        .positioning-card::before { background: linear-gradient(45deg, #06B6D4, #10B981); }
+        .transformation-card::before { background: linear-gradient(45deg, #10B981, #059669); }
+        .future-card::before { background: linear-gradient(45deg, #EC4899, #BE185D); }
+        .solution-card::before { background: linear-gradient(45deg, #8B5CF6, #EC4899); }
+
+        .story-number {
+            font-size: 3rem;
+            font-weight: 900;
+            opacity: 0.3;
+            margin-bottom: 20px;
+        }
+
+        .story-card-title {
+            font-size: 1.8rem;
+            font-weight: 700;
+            margin-bottom: 15px;
+            color: white;
+        }
+
+        .story-card-description {
+            font-size: 1.1rem;
+            color: #cbd5e1;
+            line-height: 1.5;
+            margin-bottom: 25px;
+        }
+
+        .story-card-highlight {
+            font-size: 1rem;
+            font-weight: 600;
+            padding: 10px 20px;
+            background: rgba(139, 92, 246, 0.1);
+            border: 1px solid rgba(139, 92, 246, 0.3);
+            border-radius: 20px;
+            display: inline-block;
+            color: #c4b5fd;
+        }
+
+        /* Key Metrics Section */
+        .metrics {
+            padding: 100px 0;
+            background: linear-gradient(135deg, rgba(139, 92, 246, 0.05), rgba(6, 182, 212, 0.05));
+        }
+
+        .metrics-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 30px;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 40px;
+        }
+
+        .metric-card {
+            text-align: center;
+            padding: 40px 20px;
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 20px;
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .metric-value {
+            font-size: 3rem;
+            font-weight: 900;
+            background: linear-gradient(45deg, #8B5CF6, #06B6D4);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            margin-bottom: 10px;
+        }
+
+        .metric-label {
+            font-size: 1rem;
+            color: #94a3b8;
+            font-weight: 500;
+        }
+
+        /* Footer */
+        .footer {
+            padding: 60px 0;
+            background: rgba(15, 15, 35, 0.8);
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            text-align: center;
+        }
+
+        .footer-content {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 40px;
+        }
+
+        .footer-title {
+            font-size: 2.5rem;
+            font-weight: 800;
+            margin-bottom: 20px;
+            background: linear-gradient(45deg, #8B5CF6, #06B6D4);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .footer-text {
+            font-size: 1.2rem;
+            color: #94a3b8;
+            margin-bottom: 40px;
+        }
+
+        .contact-button {
+            display: inline-block;
+            padding: 15px 40px;
+            background: linear-gradient(45deg, #EC4899, #BE185D);
+            border-radius: 30px;
+            color: white;
+            text-decoration: none;
+            font-weight: 600;
+            transition: all 0.3s ease;
+        }
+
+        .contact-button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 30px rgba(236, 72, 153, 0.3);
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .hero-title { font-size: 3rem; }
+            .hero-stats { grid-template-columns: 1fr; }
+            .story-grid { grid-template-columns: 1fr; }
+            .metrics-grid { grid-template-columns: repeat(2, 1fr); }
+            .nav-links { display: none; }
+        }
+
+        /* Smooth scroll behavior */
+        html {
+            scroll-behavior: smooth;
+        }
+
+        /* Animation on scroll */
+        .fade-in {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: all 0.8s ease;
+        }
+
+        .fade-in.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="nav">
+        <div class="nav-container">
+            <div class="logo">HOLD Co</div>
+            <ul class="nav-links">
+                <li><a href="#story">The Story</a></li>
+                <li><a href="#opportunity">Opportunity</a></li>
+                <li><a href="#solution">Solution</a></li>
+                <li><a href="#contact">Contact</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="hero-bg"></div>
+        <div class="hero-content">
+            <div class="hero-subtitle">TRANSFORMING HEALTHCARE</div>
+            <h1 class="hero-title">The <span class="hero-emphasis">$7.7 Trillion</span> Convergence</h1>
+            <p class="hero-description">
+                We're building the dental industry's first Oral Physician model—transforming the mouth into the access point for preventative care and economic savings across the entire healthcare value chain.
+            </p>
+            
+            <div class="hero-stats">
+                <div class="stat-item">
+                    <div class="stat-number">90%</div>
+                    <div class="stat-text">of chronic conditions detectable through oral health</div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-number">3x</div>
+                    <div class="stat-text">more visits than primary care</div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-number">#1</div>
+                    <div class="stat-text">out-of-pocket healthcare service</div>
+                </div>
+            </div>
+            
+            <a href="#story" class="cta-button">Explore the Opportunity</a>
+        </div>
+    </section>
+
+    <!-- Story Navigation -->
+    <section id="story" class="story-nav">
+        <div class="story-container">
+            <h2 class="story-title">The Investment Story</h2>
+            <p class="story-subtitle">Navigate through our comprehensive analysis of the opportunity and solution</p>
+            
+            <div class="story-grid">
+                <div class="story-card crisis-card" onclick="location.href='#slide1'">
+                    <div class="story-number">01</div>
+                    <h3 class="story-card-title">The Crisis</h3>
+                    <p class="story-card-description">America's dental system is broken, expensive, and inaccessible—but this crisis creates unprecedented opportunity.</p>
+                    <div class="story-card-highlight">50% don't see a dentist regularly</div>
+                </div>
+                
+                <div class="story-card inflection-card" onclick="location.href='#slide2'">
+                    <div class="story-number">02</div>
+                    <h3 class="story-card-title">The Inflection Point</h3>
+                    <p class="story-card-description">Systemic challenges meet technological breakthroughs at a critical transformation moment.</p>
+                    <div class="story-card-highlight">Healthcare's biggest change in history</div>
+                </div>
+                
+                <div class="story-card opportunity-card" onclick="location.href='#slide3'">
+                    <div class="story-number">03</div>
+                    <h3 class="story-card-title">The $7.7T Convergence</h3>
+                    <p class="story-card-description">Four massive industries—healthcare, wellness, beauty, longevity—converging at dentistry.</p>
+                    <div class="story-card-highlight">Last multi-trillion market to disrupt</div>
+                </div>
+                
+                <div class="story-card positioning-card" onclick="location.href='#slide4'">
+                    <div class="story-number">04</div>
+                    <h3 class="story-card-title">Why Dentistry Wins</h3>
+                    <p class="story-card-description">Four competitive advantages position dentistry at the center of healthcare transformation.</p>
+                    <div class="story-card-highlight">Gateway to chronic care</div>
+                </div>
+                
+                <div class="story-card transformation-card" onclick="location.href='#slide5'">
+                    <div class="story-number">05</div>
+                    <h3 class="story-card-title">Healthcare's Transformation</h3>
+                    <p class="story-card-description">The dental visit is the shortest distance to the consumer in healthcare's biggest change.</p>
+                    <div class="story-card-highlight">Fastest COVID recovery</div>
+                </div>
+                
+                <div class="story-card future-card" onclick="location.href='#slide6'">
+                    <div class="story-number">06</div>
+                    <h3 class="story-card-title">The Future is Here</h3>
+                    <p class="story-card-description">Three-pillar transformation across access, experience, and payment models.</p>
+                    <div class="story-card-highlight">Bionic ecosystem approach</div>
+                </div>
+                
+                <div class="story-card solution-card" onclick="location.href='#slide7'">
+                    <div class="story-number">07</div>
+                    <h3 class="story-card-title">Our Solution</h3>
+                    <p class="story-card-description">The industry's first Oral Physician model powered by three key enablers.</p>
+                    <div class="story-card-highlight">Primary iD + AI Native platform</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Key Metrics -->
+    <section id="opportunity" class="metrics">
+        <div class="metrics-grid">
+            <div class="metric-card">
+                <div class="metric-value">$7.7T</div>
+                <div class="metric-label">Market Convergence</div>
+            </div>
+            <div class="metric-card">
+                <div class="metric-value">220M</div>
+                <div class="metric-label">Americans at Risk</div>
+            </div>
+            <div class="metric-card">
+                <div class="metric-value">25K+</div>
+                <div class="metric-label">Target Practices</div>
+            </div>
+            <div class="metric-card">
+                <div class="metric-value">$500B</div>
+                <div class="metric-label">Dental Market Potential</div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer/Contact -->
+    <footer id="contact" class="footer">
+        <div class="footer-content">
+            <h2 class="footer-title">Ready to Transform Healthcare?</h2>
+            <p class="footer-text">Join us in building the future of integrated oral health and systemic wellness.</p>
+            <a href="mailto:hello@holdco.com" class="contact-button">Get in Touch</a>
+        </div>
+    </footer>
+
+    <script>
+        // Smooth scroll and intersection observer for animations
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -50px 0px'
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('visible');
+                }
+            });
+        }, observerOptions);
+
+        // Observe all elements with fade-in class
+        document.querySelectorAll('.fade-in').forEach(el => {
+            observer.observe(el);
+        });
+
+        // Add fade-in class to story cards and metric cards
+        document.querySelectorAll('.story-card, .metric-card').forEach(el => {
+            el.classList.add('fade-in');
+            observer.observe(el);
+        });
+
+        // Navigation scroll effect
+        window.addEventListener('scroll', () => {
+            const nav = document.querySelector('.nav');
+            if (window.scrollY > 100) {
+                nav.style.background = 'rgba(15, 15, 35, 0.98)';
+            } else {
+                nav.style.background = 'rgba(15, 15, 35, 0.95)';
+            }
+        });
+    </script>
+</body>
+</html>
